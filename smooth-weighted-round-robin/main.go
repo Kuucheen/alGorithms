@@ -8,14 +8,14 @@ type WeightedObject struct {
 	currentWeight float32
 }
 
-const rounds = 10
+const rounds = 6
 
 func main() {
 
 	weights := []WeightedObject{
-		{name: "Greg", weight: 5},
+		{name: "Greg", weight: 3},
 		{name: "Trevor", weight: 2},
-		{name: "Mondy", weight: 3},
+		{name: "Mondy", weight: 1},
 	}
 
 	for i := range weights {
@@ -29,12 +29,10 @@ func main() {
 	for range rounds {
 		biggestWeight := getBiggestCurrentWeight(weights)
 
-		biggestWeight.currentWeight = biggestWeight.currentWeight + (biggestWeight.weight - totalWeights)
+		biggestWeight.currentWeight -= totalWeights
 
 		for i := range weights {
-			if &weights[i] != biggestWeight {
-				weights[i].currentWeight += weights[i].weight
-			}
+			weights[i].currentWeight += weights[i].weight
 		}
 
 		selectedWeights = append(selectedWeights, biggestWeight.name)
